@@ -25,7 +25,7 @@ npm publish
 npm view dsh-search-mix version
 ```
 
-After this, `dsh plugin --profile <profile> add dsh-search-mix` works immediately. Being on npm does **not** put it in a market yet: both markets read a curated catalog, not npm search.
+To test a newly published package immediately, install the explicit version into a clean profile: `dsh plugin --profile <profile> add dsh-search-mix@0.1.0`. Unversioned installs may skip releases younger than 24 hours. Being on npm does **not** put it in a market yet: both markets read a curated catalog, not npm search.
 
 ## 3. Submit to awesome-dsh-plugin (makes it searchable in dshmarket and Discover)
 
@@ -60,7 +60,7 @@ Its one version entry uses `publishTimestamp` from 2026-11-13; regenerate the fi
 ## 5. Release checklist
 
 - [ ] `npm test` passes (18 tests on 2026-11-13).
-- [ ] Package installed from the published tarball into a clean profile (`dsh plugin add dsh-search-mix`).
+- [ ] Package installed from npm into a clean profile (use the explicit version, e.g. `dsh plugin --profile <profile> add dsh-search-mix@0.1.0`).
 - [ ] The row page opens under Plugins › Installed plugins › Search Mix › Configure and saves.
 - [ ] The provider is selectable under Plugins › Built-in plugin settings › Web search and fetch › Web search provider.
 - [ ] One real query returns merged, deduplicated pages.

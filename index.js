@@ -4,6 +4,7 @@
 // README.md and docs/DETAIL.md.
 
 import z from "@deepseek-ai/schemastery"
+import { isVolatile } from "@deepseek-ai/cosmokit"
 import { buildSources, sourceProblem } from "./src/config.js"
 import { COUNT_DEFAULT, countOf, mixSearch } from "./src/mix.js"
 import { VENDOR_IDS, clip } from "./src/vendors.js"
@@ -29,10 +30,10 @@ const SourceConfig = z.object({
  * are asked at once, and a source that fails gives its place to the next.
  */
 export const Config = z.object({
-  sources: z.array(SourceConfig).default([]),
-  width: z.number().step(1).min(1).max(5).default(2),
-  order: z.union(["listed", "random"]).default("listed"),
-  perSourceSeconds: z.number().min(1).max(60).default(10),
+  sources: z.array(SourceConfig).default([]).volatile(),
+  width: z.number().step(1).min(1).max(5).default(2).volatile(),
+  order: z.union(["listed", "random"]).default("listed").volatile(),
+  perSourceSeconds: z.number().min(1).max(60).default(10).volatile(),
 })
 
 /** Stable provider error shape: the tool renders `message`, callers may route on `code`. */
@@ -66,6 +67,14 @@ function toSource(page) {
   return source
 }
 
+// Host settings update volatile references in place, so read a fresh snapshot
+// for each search and description without resolving any credential values.
+function readSettings(config) {
+  return Object.fromEntries(Object.entries(config).map(([key, value]) => [
+    key, isVolatile(value) ? value.get() : value,
+  ]))
+}
+
 export function apply(ctx, config) {
   const provider = {
     id: PROVIDER_ID,
@@ -76,7 +85,7 @@ export function apply(ctx, config) {
      * missing here rather than hiding itself from the menu.
      */
     get description() {
-      return sourceProblem(config)
+      return sourceProblem(readSettings(config))
         ? {
             en: "Not configured yet: add at least two sources on the plugin's page, or set SEARCH_MIX_SOURCES in .env. Each source asked is billed once.",
             zh: "尚未配置：请在插件页至少添加两个来源，或在 .env 里设置 SEARCH_MIX_SOURCES。每请求一个来源计费一次。",
@@ -97,11 +106,12 @@ export function apply(ctx, config) {
     },
 
     async search(request, signal) {
-      const problem = sourceProblem(config)
+      const settings = readSettings(config)
+      const problem = sourceProblem(settings)
       if (problem) throw webError(`Search Mix cannot search: ${problem}`, "WEB_PROVIDER_ERROR")
       let configured
       try {
-        configured = buildSources(config)
+        configured = buildSources(settings)
       } catch (error) {
         throw webError(error?.message ?? String(error), "WEB_PROVIDER_ERROR")
       }
@@ -113,9 +123,9 @@ export function apply(ctx, config) {
           query: request.query,
           count,
           sources: configured,
-          width: config.width,
-          order: config.order,
-          perSourceMs: config.perSourceSeconds * 1000,
+          width: settings.width,
+          order: settings.order,
+          perSourceMs: settings.perSourceSeconds * 1000,
           signal,
           log: (entry) => ctx.logger?.debug?.(`search-mix ${JSON.stringify(entry)}`),
         })
