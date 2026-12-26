@@ -36,11 +36,11 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.1"
+    "dsh": ">=0.2.2-rc.5"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/schemastery": "^3.18.1"
+    "@deepseek-ai/schemastery": "^3.19.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -84,5 +84,8 @@
     "@deepseek-ai/schemastery": "^3.19.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/cosmokit": "1.9.0"
   }
 }

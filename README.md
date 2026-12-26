@@ -6,11 +6,13 @@ The goal is a broader first page than one API gives; how much better it is depen
 
 ## Install
 
+Requires DSH 0.2.2-rc.5 or newer (tested on 0.2.2-rc.5 and 0.3.0-rc.4).
+
 ```sh
 dsh plugin --profile <profile> add dsh-search-mix
 ```
 
-Or install the package from the Plugins page / a plugin market, then restart DSH.
+Or install the package from the Plugins page / a plugin market, then restart DSH. For a version published in the last 24 hours, use the explicit version (e.g. `dsh plugin --profile <profile> add dsh-search-mix@0.1.0`) to avoid the host's minimum release-age filter.
 
 ## Configure
 
