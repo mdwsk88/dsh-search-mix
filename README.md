@@ -100,7 +100,7 @@ Search Mix is a separate search-only provider. Its `deepseek` source calls the S
 
 - Search only; it registers no fetch provider.
 - At least two configured sources are required, and search reports the reason when they are missing or misconfigured.
-- `apiKeyEnvs` accepts several references per source and rotates them; a refused key rests in host memory until DSH restarts.
+- `apiKeyEnvs` accepts several references per source and rotates them. A refused key is skipped during a temporary cooldown that depends on the provider response; the cooldown expires without restarting DSH.
 - Configuration carries credential references, so it stays safe to sync and render.
 
 ## Development
