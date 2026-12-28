@@ -6,13 +6,21 @@ The goal is a broader first page than one API gives; how much better it is depen
 
 ## Install
 
-Requires DSH 0.2.2-rc.5 or newer (tested on 0.2.2-rc.5 and 0.3.0-rc.4).
+Requires DSH 0.2.2-rc.5 or newer (tested on 0.2.2-rc.5, 0.3.0-rc.4 and 0.4.0-rc.1).
 
 ```sh
 dsh plugin --profile <profile> add dsh-search-mix
 ```
 
-Or install the package from the Plugins page / a plugin market, then restart DSH. For a version published in the last 24 hours, use the explicit version (e.g. `dsh plugin --profile <profile> add dsh-search-mix@0.1.0`) to avoid the host's minimum release-age filter.
+For a version published in the last 24 hours, use the explicit version (e.g. `dsh plugin --profile <profile> add dsh-search-mix@0.1.0`) to avoid the host's minimum release-age filter.
+
+### Install from Discover (optional)
+
+Tested on DSH 0.4.0-rc.1. Discover is experimental and uses the indexes you add to the current profile; it has no default source.
+
+1. Open **Plugins › Experimental › Custom plugin indexes** (插件 › 实验性 › 自定义插件索引) and enable it.
+2. In **Discover › Add index source** (发现 › 添加索引源), add the [Awesome DSH Plugin community index](https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json).
+3. Search for `dsh-search-mix` under **Browser & Web** (浏览器与网页). Select `mdwsk88/dsh-search-mix`, confirm that the install target is the npm package `dsh-search-mix` with the offered version, and install and enable it.
 
 ## Configure
 
